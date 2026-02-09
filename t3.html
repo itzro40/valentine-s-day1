@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine's Day Gift</title>
+<link rel="icon" type="image/x-icon" href="heart.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url('download.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: 'Georgia', serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* text box */
+.letter {
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 40px;
+  margin-top: 100px;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 30px;
+}
+
+/* images */
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin: 50px 0 80px;
+  width: 90%;
+  max-width: 900px;
+}
+
+.grid-container img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .letter {
+    font-size: 20px;
+    padding: 25px;
+    margin-top: 40px;
+  }
+
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="letter">
+How lucky am I that I get to spend this life with you.<br><br>
+Being loved by you is the most beautiful thing that has ever happened to me.<br><br>
+I think you liked my Valentine’s Day gift. I had a hard time making something like this,
+but I hope it made you smile the way you make me smile every day.<br><br>
+I like you so much ❤️
+</div>
+
+<div class="grid-container">
+  <img src="b.jpeg">
+  <img src="hi.jpeg">
+</div>
+
+<!-- hearts -->
+<div class="heart" style="left:10%;">💗</div>
+<div class="heart" style="left:30%; animation-delay:1s;">💖</div>
+<div class="heart" style="left:50%; animation-delay:2s;">💘</div>
+<div class="heart" style="left:70%; animation-delay:3s;">❤️</div>
+<div class="heart" style="left:90%; animation-delay:4s;">💕</div>
+
+</body>
+</html>

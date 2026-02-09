@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine's Day Gift</title>
+  <link rel="icon" type="image/x-icon" href="heart.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      background: pink;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .container {
+      margin-top: 80px;
+    }
+
+    .card {
+      background-color: #ff007f;
+      width: 500px;
+      margin: auto;
+      border-radius: 20px;
+      padding: 30px 20px 40px;
+      position: relative;
+    }
+
+    .card p {
+      color: white;
+      font-size: 48px;
+      margin: 20px 0;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      position: relative;
+    }
+
+    a {
+      background-color: white;
+      color: red;
+      padding: 15px 25px;
+      text-decoration: none;
+      display: inline-block;
+      margin: 10px;
+      border-radius: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    a:hover {
+      background-color: yellow;
+    }
+
+    .card img {
+      width: 230px;
+      margin-top: 30px;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    /* mobile */
+    @media (max-width: 768px) {
+      .card {
+        width: 90%;
+      }
+
+      .card p {
+        font-size: 28px;
+      }
+
+      a {
+        font-size: 18px;
+        padding: 12px 20px;
+      }
+
+      .card img {
+        width: 180px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <p>Will you be my Valentine 💖</p>
+
+    <div class="buttons">
+      <a href="t3.html">Yes</a>
+      <a id="noBtn">No</a>
+    </div>
+
+    <img src="kid.jpeg" alt="cute">
+  </div>
+</div>
+
+<!-- background music (optional) -->
+<audio id="music" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  /* runaway NO button */
+  const noBtn = document.getElementById("noBtn");
+
+  noBtn.addEventListener("mouseover", moveButton);
+  noBtn.addEventListener("click", moveButton);
+
+  function moveButton() {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  /* heart rain */
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+
+  setInterval(createHeart, 400);
+
+  /* music starts on first click (mobile-friendly) */
+  document.body.addEventListener("click", () => {
+    document.getElementById("music").play();
+  }, { once: true });
+</script>
+
+</body>
+</html>
